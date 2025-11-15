@@ -1,6 +1,7 @@
 package com.example.edgeviewer.gl;
 
 import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -117,4 +118,3 @@ public class EdgeRenderer implements GLSurfaceView.Renderer {
 
     private boolean initialized = false;
 }
-a
