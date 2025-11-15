@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace = "com.example.edgeviewer"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     externalNativeBuild {
-        cmake { path "src/main/cpp/CMakeLists.txt" }
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+        }
     }
 
     defaultConfig {
@@ -22,9 +22,13 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         externalNativeBuild {
-            cmake { cppFlags "-std=c++17" }
+            cmake {
+                cppFlags += "-std=c++17"
+            }
         }
-        ndk { abiFilters "arm64-v8a" }
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
     }
 
     buildTypes {
@@ -50,4 +54,12 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+
+    val camerax_version = "1.3.3"
+
+    implementation("androidx.camera:camera-core:$camerax_version")
+    implementation("androidx.camera:camera-camera2:$camerax_version")
+    implementation("androidx.camera:camera-lifecycle:$camerax_version")
+    implementation("androidx.camera:camera-view:$camerax_version")
+    implementation("androidx.camera:camera-video:$camerax_version")
 }
